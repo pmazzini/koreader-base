@@ -50,7 +50,8 @@ function Webp.fromData(data, size)
     local dec_options = ffi.new("WebPAnimDecoderOptions[1]")
     local ret = libwebpdemux.WebPAnimDecoderOptionsInitInternal(dec_options, libwebpdemux.WEBP_DEMUX_ABI_VERSION);
     assert(ret ~= 0, "libwebp WebPAnimDecoderOptionsInit() failed.")
-    dec_options[0].color_mode = libwebpdemux.MODE_RGBA
+    -- Premultiplied alpha, as expected by our alpha blitting.
+    dec_options[0].color_mode = libwebpdemux.MODE_rgbA
 
     local decoder = libwebpdemux.WebPAnimDecoderNewInternal(webp_data, dec_options, libwebpdemux.WEBP_DEMUX_ABI_VERSION)
     -- check for nil for "NULL in case of parsing error, invalid option or memory error"
